@@ -1,60 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Dog | Bold Advertising & Branding Agency</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #060606;
+            --card-black: #111111;
+            --border-dark: #222222;
+            --primary-red: #E60023;
+            --glow-red: rgba(230, 0, 35, 0.45);
+            --text-white: #FFFFFF;
+            --text-gray: #A8A8A8;
+        }
 
-<!-- Testimonials Section -
-<section class="testimonials-section" style="padding: 60px 20px; background-color: #f9fbf9; text-align: center; font-family: 'Poppins', sans-serif;">
-  <div style="max-width: 1200px; margin: 0 auto;">
-    
-    <!-- Section Heading -->
-    <h2 style="font-size: 2.5rem; color: #1e4620; margin-bottom: 10px; font-weight: 700;">What Our TropiFresh Family Says</h2>
-    <p style="font-size: 1.1rem; color: #666; margin-bottom: 40px;">Real reviews from lovers of fresh, organic tropical goodness.</p>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
 
-    <!-- Testimonials Grid -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 0 10px;">
-      
-      <!-- Card 1 -->
-      <div style="background: #ffffff; padding: 35px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: left; border-top: 5px solid #4caf50; transition: transform 0.3s ease;">
-        <div style="color: #ffb300; font-size: 1.2rem; margin-bottom: 15px;">★★★★★</div>
-        <p style="font-size: 1rem; color: #444; line-height: 1.6; font-style: italic; margin-bottom: 20px;">
-          "The pink pineapples arrived completely flawless and perfectly ripe. You can truly taste the difference—it's like tasting a piece of the tropics right at home!"
-        </p>
-        <div style="display: flex; align-items: center; gap: 15px;">
-          <div style="width: 50px; height: 50px; border-radius: 50%; background: #e0f2f1; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #00796b;">AM</div>
-          <div>
-            <h4 style="margin: 0; font-size: 1.1rem; color: #222;">Amina M.</h4>
-            <span style="font-size: 0.85rem; color: #888;">Verified Buyer</span>
-          </div>
-        </div>
-      </div>
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
 
-      <!-- Card 2 -->
-      <div style="background: #ffffff; padding: 35px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: left; border-top: 5px solid #ff9800; transition: transform 0.3s ease;">
-        <div style="color: #ffb300; font-size: 1.2rem; margin-bottom: 15px;">★★★★★</div>
-        <p style="font-size: 1rem; color: #444; line-height: 1.6; font-style: italic; margin-bottom: 20px;">
-          "I subscribed to the monthly exotic fruit box and it has completely changed our family breakfast routine. The dragonfruit and mangos are consistently sweet."
-        </p>
-        <div style="display: flex; align-items: center; gap: 15px;">
-          <div style="width: 50px; height: 50px; border-radius: 50%; background: #fff3e0; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #e65100;">ZK</div>
-          <div>
-            <h4 style="margin: 0; font-size: 1.1rem; color: #222;">Zainab K.</h4>
-            <span style="font-size: 0.85rem; color: #888;">Subscriber</span>
-          </div>
-        </div>
-      </div>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: var(--primary-red); border-radius: 4px; }
 
-      <!-- Card 3 -->
-      <div style="background: #ffffff; padding: 35px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: left; border-top: 5px solid #4caf50; transition: transform 0.3s ease;">
-        <div style="color: #ffb300; font-size: 1.2rem; margin-bottom: 15px;">★★★★★</div>
-        <p style="font-size: 1rem; color: #444; line-height: 1.6; font-style: italic; margin-bottom: 20px;">
-          "Incredible customer support! One of my papayas was bruised during shipping, and they overnighted a fresh replacement immediately. Highly recommend TropiFresh!"
-        </p>
-        <div style="display: flex; align-items: center; gap: 15px;">
-          <div style="width: 50px; height: 50px; border-radius: 50%; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #1b5e20;">OR</div>
-          <div>
-            <h4 style="margin: 0; font-size: 1.1rem; color: #222;">Omar R.</h4>
-            <span style="font-size: 0.85rem; color: #888;">Verified Buyer</span>
-          </div>
-        </div>
-      </div>
+        /* Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background-color: rgba(6, 6, 6, 0.88);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
 
-    </div>
-  </div>
-</section>
+        .logo {
+            font-size: 1.55rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--primary-red);
+            text-shadow: 0 0 15px var(--glow-red);
+        }
+
+        nav a {
+            color: var(--text-white);
+            text-decoration: none;
+            margin-left: 28px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-red);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover { color: var(--primary-red); }
+        nav a:hover::after { width: 100%; }
+
+        .btn-red {
+            background-color: var(--primary-red);
+            color: var(--text-white);
+            padding: 14px 30px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1.2px;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(230, 0, 35, 0.3);
+        }
+
+        .btn-red:hover {
+            background-color: #ff173a;
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 10px 30px var(--glow-red);
+        }
+
+        .btn-outline {
+            background-color: rgba(255,255,255,0.03);
+            color: var(--text-white);
+            padding: 13px 28px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-left: 12px;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary-red);
+            background-color: rgba(230, 0, 35, 0.1);
+            color: var(--primary-red);
+            transform: translateY(-3px);
+        }
+
+        /* Hero Section with Background Image & Animated Pulse */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 130px 8% 80px;
+            position: relative;
+            background: 
+                linear-gradient(90deg, rgba(6,6,6,0.96) 0%, rgba(6,6,6,0.82) 55%, rgba(230,0,35,0.25) 100%),
+                url('https://unsplash.com') center/cover no-repeat;
+            overflow: hidden;
+        }
+
+        .glow-orb {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(230,0,35,0.35) 0%, transparent 70%);
+            top: 20%;
+            right: 5%;
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: pulseGlow 5s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(0.9) translate(0, 0); opacity: 0.6; }
+            100% { transform: scale(1.2) translate(-20px, 20px); opacity: 1; }
+        }
+
+        .hero-content {
+            max-width: 780px;
+            position: relative;
+            z-index: 2;
+            animation: heroEntrance 1s ease-out forwards;
+        }
+
+        @keyframes heroEntrance {
+            from { opacity: 0; transform: translateY(35px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(230, 0, 35, 0.15);
+            border: 1px solid var(--primary-red);
+            color: #ff4d67;
+            padding: 7px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: 4.3rem;
+            font-weight: 900;
+            line-height: 1.08;
+            margin-bottom: 22px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: var(--primary-red);
+            display: inline-block;
+            animation: textGlow 3s infinite alternate;
+        }
+
+        @keyframes textGlow {
+            from { text-shadow: 0 0 10px rgba(230,0,35,0.3); }
+            to { text-shadow: 0 0 28px rgba(230,0,35,0.9); }
+        }
+
+        .hero p {
+            color: #d4d4d4;
+            font-size: 1.12rem;
+            margin-bottom: 38px;
+            max-width: 600px;
+        }
+
+        /* Infinite Moving Marquee Strip */
+        .marquee-wrapper {
+            background-color: var(--primary-red);
+            color: var(--text-white);
+            padding: 15px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            box-shadow: 0 0 25px rgba(230,0,35,0.4);
+        }
+
+        .marquee-content {
+            display: inline-block;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            font-size: 0.95rem;
+            animation: marqueeScroll 22s linear infinite;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Scroll Reveal Animation Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(45px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Common Section Styling */
+        section { padding: 105px 8%; }
+
+        .section-header { margin-bottom: 55px; }
+
+        .section-title {
+            font-size: 2.7rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-title span { color: var(--primary-red); }
+
+        .section-subtitle {
+            color: var(--text-gray);
+            max-width: 580px;
+            font-size: 1rem;
+        }
+
+        /* Services Grid with Images */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+            gap: 26px;
+        }
+
+        .service-card {
+            background-color: var(--card-black);
+            border-radius: 10px;
+            border: 1px solid var(--border-dark);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .service-img-box {
+            height: 170px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            filter: brightness(0.85) contrast(1.1);
+        }
+
+        .service-card:hover .service-img-box img {
+            transform: scale(1.12);
+        }
+
+        .service-body {
+            padding: 28px 25px;
+            position: relative;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-red);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-red);
+            box-shadow: 0 15px 35px rgba(230, 0, 35, 0.2);
+        }
+
+        .service-card:hover::after { transform: scaleX(1); }
+
+        .service-num {
